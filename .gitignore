@@ -74,3 +74,6 @@ bubblebreak_map_work.html
 
 # 프로젝트 상태 관리 파일 (로컬 전용)
 _STATUS.md
+
+# Claude Code 로컬 설정 (로컬 전용)
+.claude/
