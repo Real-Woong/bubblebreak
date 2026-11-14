@@ -77,3 +77,6 @@ _STATUS.md
 
 # Claude Code 로컬 설정 (로컬 전용)
 .claude/
+
+# 프로모 영상 초안 (v3 만 추적)
+promo/bubblebreak-promo.mp4
