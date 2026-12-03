@@ -25,7 +25,7 @@ function buildIcebreakers(text: string): string[] {
 
 // 마무리 화면은 "나와 관심사가 같은 사람"만 보여준다.
 // - 내가 속하지 않은 쌍(다른 사람들끼리의 매칭)은 제외
-// - 한쪽만 확인한 반응(oneWay)은 노출하지 않는다 (누가 내 버블을 봤는지 알려주지 않음)
+// - 겹치지 않는 관심사에 대한 반응(oneWay)은 노출하지 않는다
 function buildMyMatches(pairs: ApiRoomSummaryPair[], currentUserId: string): MutualMatch[] {
   const matches: MutualMatch[] = [];
 
@@ -166,7 +166,7 @@ export default function RecommendationScreen({
 
             {myMatches.length === 0 && (
               <div className="bg-white rounded-3xl px-5 py-6 border border-purple-100 shadow-sm text-center text-sm text-gray-600">
-                이번에는 나와 같은 관심사를 서로 확인한 사람이 없어요.
+                이번에는 나와 겹치는 관심사를 찾지 못했어요.
                 <br />
                 직접 말을 걸어 새로운 공통점을 찾아보세요!
               </div>

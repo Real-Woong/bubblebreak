@@ -165,3 +165,25 @@ const mine = (await hana.call('GET', `/rooms/${code}`)).json;
 const others = mine.participants.filter(p => p.userId !== hj.userId);
 ok(JSON.parse(others[0].interests_json)[0].text === '비공개 관심사', '참가자에게도 남의 deep3 는 비공개');
 }
+
+console.log("--- 한 명만 눌러도 매칭 ---");
+{
+const host = new Client('민지'), hana = new Client('하나');
+const created = (await host.call('POST', '/rooms', { nickname: '민지', interests: [{ text: 'LoL', level: 'deep1' }, { text: '러닝', level: 'deep2' }, { text: '혼술', level: 'deep1' }, { text: '요리', level: 'deep1' }] })).json;
+const code = created.roomCode;
+const hj = (await hana.call('POST', `/rooms/${code}/join`, { nickname: '하나', interests: [{ text: 'lol', level: 'deep1' }, { text: '러닝', level: 'deep1' }, { text: '혼술', level: 'deep3' }] })).json;
+await hana.call('POST', `/rooms/${code}/ready`);
+await host.call('POST', `/rooms/${code}/start`);
+const target = (await hana.call('GET', `/rooms/${code}`)).json.participants.find(p => p.userId !== hj.userId);
+// 하나만 누른다.
+for (const i of JSON.parse(target.interests_json)) await hana.call('POST', `/rooms/${code}/pop`, { targetUserId: target.userId, interestId: i.interestId });
+await host.call('POST', `/rooms/${code}/finish`);
+
+for (const [who, client] of [['누른 사람', hana], ['눌린 사람', host]]) {
+  const pairs = (await client.call('GET', `/rooms/${code}/summary`)).json.pairs;
+  const texts = pairs.flatMap(p => p.items.map(i => i.interestText)).sort().join();
+  ok(pairs.length === 1 && texts === ['LoL', '러닝'].sort().join(), `${who}: 한쪽 pop 으로 매칭 (실제: ${texts})`);
+  ok(!texts.includes('혼술'), `${who}: 누른 사람의 비밀 취향은 자동 매칭 안 함`);
+  ok(!texts.includes('요리'), `${who}: 겹치지 않는 관심사는 제외`);
+}
+}
