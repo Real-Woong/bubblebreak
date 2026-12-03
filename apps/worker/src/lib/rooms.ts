@@ -116,7 +116,7 @@ export function maskParticipantInterests(
   viewerUserId: string | null,
   allowedDeep3InterestIds: Set<string>
 ) {
-  if (!viewerUserId || participant.userId === viewerUserId) {
+  if (participant.userId === viewerUserId) {
     return participant;
   }
 

@@ -90,7 +90,8 @@ export async function getRoomRoute(request: Request, env: Env): Promise<Response
         status: room.status,
         hostUserId: visibleHostUserId(room.status, room.host_user_id, viewerUserId),
       },
-      participants: visibleParticipants,
+      // 나간 사람은 목록에서 뺀다. 익명화 뒤에 걸러야 게임 중 누가 나가도 남은 사람의 별칭이 바뀌지 않는다.
+      participants: visibleParticipants.filter((participant) => participant.status === "joined"),
     });
   } catch (error) {
     console.error(error);

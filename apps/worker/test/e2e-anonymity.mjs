@@ -141,3 +141,27 @@ const hostSees = (await host.call('GET', `/rooms/${code}`)).json;
 ok(JSON.stringify(hostSees).includes('하나') === false, 'deep3: 방장 응답에도 하나의 닉네임 없음');
 
 }
+
+console.log("--- 비로그인 조회 / 나간 사람 ---");
+{
+const host = new Client('민지'), hana = new Client('하나'), gone = new Client('나감'), outsider = new Client('x');
+const code = (await host.call('POST', '/rooms', { nickname: '민지', interests: [{ text: '덕질', level: 'deep3' }] })).json.roomCode;
+const hj = (await hana.call('POST', `/rooms/${code}/join`, { nickname: '하나', interests: [{ text: '혼술', level: 'deep3' }] })).json;
+await gone.call('POST', `/rooms/${code}/join`, { nickname: '나감', interests: [{ text: '게임', level: 'deep1' }] });
+await gone.call('POST', `/rooms/${code}/leave`);
+
+let r = (await host.call('GET', `/rooms/${code}`)).json;
+ok(r.participants.length === 2 && r.participants.every(p => p.status === 'joined'), '나간 사람은 대기실 목록에서 제외');
+
+await hana.call('POST', `/rooms/${code}/ready`);
+ok((await host.call('POST', `/rooms/${code}/start`)).status === 200, '나간 사람이 있어도 시작 가능');
+
+for (const phase of ['started', 'finished']) {
+  if (phase === 'finished') await host.call('POST', `/rooms/${code}/finish`);
+  const anon = (await outsider.call('GET', `/rooms/${code}`)).json;
+  ok(anon.participants.length === 2 && anon.participants.every(p => p.interests_json === '[]'), `${phase}: 비로그인에게 관심사 노출 없음`);
+}
+const mine = (await hana.call('GET', `/rooms/${code}`)).json;
+const others = mine.participants.filter(p => p.userId !== hj.userId);
+ok(JSON.parse(others[0].interests_json)[0].text === '비공개 관심사', '참가자에게도 남의 deep3 는 비공개');
+}

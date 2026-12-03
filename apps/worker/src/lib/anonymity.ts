@@ -78,7 +78,11 @@ export function anonymizeParticipants<T extends ParticipantLike>(args: {
   participants: T[];
   anonIds: Map<string, string>;
 }): T[] {
-  const { roomStatus, viewerUserId, participants, anonIds } = args;
+  const { roomStatus, viewerUserId, anonIds } = args;
+  // 세션이 없는 요청(참여 전 확인 등)에는 어떤 단계에서도 관심사를 주지 않는다.
+  const participants = viewerUserId
+    ? args.participants
+    : args.participants.map((participant) => ({ ...participant, interests_json: "[]" }));
 
   if (!isAnonymousPhase(roomStatus)) {
     // 대기실: 닉네임은 그대로 보여주되, 다른 사람의 관심사는 숨긴다.
