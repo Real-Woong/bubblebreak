@@ -636,7 +636,8 @@ export default function BubbleFieldScreen({
         </button>
       </div>
 
-      <div className="fixed bottom-6 right-5 z-50 flex gap-3">
+      {/* 좁은 화면에서는 완료 버튼이 왼쪽 버튼들을 덮으므로 공통점 버튼 위로 올린다. */}
+      <div className="fixed bottom-6 right-5 z-50 flex flex-col items-end gap-3 sm:flex-row">
         {isHost && roomStatus === 'started' && (
           <button
             onClick={() => {
