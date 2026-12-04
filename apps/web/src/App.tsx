@@ -213,6 +213,8 @@ export default function App() {
 
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
+    // 방장이 완료하면 열어둔 공통 관심사 시트가 요약 화면을 가리므로 화면 전환 시 닫는다.
+    setShowCommonGround(false);
   }, [currentScreen]);
 
   // 초대 링크(/join/:code)는 코드를 상태로 옮긴 뒤 주소를 정리한다.
