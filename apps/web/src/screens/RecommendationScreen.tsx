@@ -4,6 +4,7 @@ import type { ApiRoomSummaryPair } from '../types/api';
 import { getRoomSummary } from '../api/room';
 import { ApiUnauthorizedError } from '../api/client';
 import { isAbortError } from '../api/errors';
+import { withTopicParticle } from '../lib/particle';
 
 const SESSION_EXPIRED_MESSAGE = '세션이 만료됐어요. 다시 입장해주세요.';
 
@@ -19,7 +20,7 @@ function buildIcebreakers(text: string): string[] {
   return [
     `${text} 좋아하세요?`,
     `요즘 ${text} 관련해서 자주 하는 거 있어요?`,
-    `${text}는 언제부터 관심 있었어요?`
+    `${withTopicParticle(text)} 언제부터 관심 있었어요?`
   ];
 }
 

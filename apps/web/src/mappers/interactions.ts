@@ -1,5 +1,6 @@
 import type { ApiRoomEvent } from '../types/api';
 import type { Participant } from '../types/bubble';
+import { withTopicParticle } from '../lib/particle';
 
 // 게임 중(✨ 버튼)에 "내가 지금까지 확인한 관심사"를 보여주기 위한 항목.
 // 예전 commonInterestsMock 처럼 텍스트를 비교해서 "공통 관심사"를 추측하지 않고,
@@ -17,7 +18,7 @@ function buildIcebreakers(text: string): string[] {
   return [
     `${text} 좋아하세요?`,
     `요즘 ${text} 관련해서 자주 하는 거 있어요?`,
-    `${text}는 언제부터 관심 있었어요?`
+    `${withTopicParticle(text)} 언제부터 관심 있었어요?`
   ];
 }
 

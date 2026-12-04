@@ -14,6 +14,7 @@ import {
 } from '../api/room';
 import { ApiUnauthorizedError } from '../api/client';
 import { isSessionGoneError } from '../api/errors';
+import { withSubjectParticle } from '../lib/particle';
 import {
   buildWorldLayout,
   getBubbleMotionValues,
@@ -34,20 +35,20 @@ function getEventLabel(event: ApiRoomEvent, participants: Participant[], current
   if (event.eventType === 'pop') {
     return actorIsMe
       ? `${target}의 버블을 확인했어요`
-      : `${source}가 내 버블에 반응했어요`;
+      : `${withSubjectParticle(source)} 내 버블에 반응했어요`;
   }
 
   if (event.status === 'pending') {
     return actorIsMe
       ? `${target}에게 private 관심사 요청을 보냈어요`
-      : `${source}가 내 private 관심사를 요청했어요`;
+      : `${withSubjectParticle(source)} 내 private 관심사를 요청했어요`;
   }
 
   if (event.status === 'accepted') {
-    return actorIsMe ? `${target}가 요청을 수락했어요` : `${source}의 요청을 수락했어요`;
+    return actorIsMe ? `${withSubjectParticle(target)} 요청을 수락했어요` : `${source}의 요청을 수락했어요`;
   }
 
-  return actorIsMe ? `${target}가 요청을 거절했어요` : `${source}의 요청을 거절했어요`;
+  return actorIsMe ? `${withSubjectParticle(target)} 요청을 거절했어요` : `${source}의 요청을 거절했어요`;
 }
 
 function findInterestText(participants: Participant[], userId: string, interestId: string) {
